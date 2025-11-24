@@ -1,0 +1,120 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: transparent;
+    overflow: hidden;
+    user-select: none;
+}
+
+#hud-container {
+    position: fixed;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: 600px;
+    opacity: 0; /* Awalnya tersembunyi */
+    transition: opacity 0.5s ease-in-out;
+}
+
+#hud-container.active {
+    opacity: 1;
+}
+
+/* Main Display (Tengah) */
+#main-display {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#rpm-svg {
+    width: 300px;
+    height: 120px;
+    margin-bottom: -20px;
+}
+
+#speed-container {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 10px 30px;
+    border-radius: 15px;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#gear-display {
+    font-size: 4rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+#speed-display {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+#speed-value {
+    font-size: 3rem;
+    font-weight: 600;
+    color: #ffffff;
+    line-height: 1;
+}
+
+#speed-unit {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: #cccccc;
+    letter-spacing: 2px;
+}
+
+/* Status Bars (Samping) */
+.status-bar-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    margin: 0 20px;
+}
+
+.status-bar {
+    width: 10px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.status-bar-fill {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, #ff3333, #ffaa00, #00ff00);
+    border-radius: 5px;
+    transition: height 0.4s ease, background 0.4s ease;
+}
+
+.status-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #aaaaaa;
+    letter-spacing: 1px;
+}
+
+/* Warna peringatan untuk bar */
+.status-bar-fill.warning {
+    background: linear-gradient(to top, #ff3333, #ffaa00);
+}
+
+.status-bar-fill.critical {
+    background: #ff3333;
+    animation: blink-bar 1s infinite;
+}
+
+@keyframes blink-bar {
+    50% { opacity: 0.5; }
+}

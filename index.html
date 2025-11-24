@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sleek Dashboard HUD</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="hud-container">
+      <!-- Fuel Bar (Kiri) -->
+      <div class="status-bar-container left">
+        <div class="status-bar" id="fuel-bar">
+          <div class="status-bar-fill" id="fuel-fill"></div>
+        </div>
+        <span class="status-label">FUEL</span>
+      </div>
+
+      <!-- Tengah: Speed, Gear, RPM -->
+      <div id="main-display">
+        <!-- RPM Arc -->
+        <svg id="rpm-svg" viewBox="0 0 300 150">
+          <defs>
+            <linearGradient id="rpm-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" style="stop-color: #00aaff; stop-opacity: 1" />
+              <stop offset="50%" style="stop-color: #ffaa00; stop-opacity: 1" />
+              <stop offset="100%" style="stop-color: #ff3333; stop-opacity: 1" />
+            </linearGradient>
+          </defs>
+          <path id="rpm-bg" d="M 50 120 A 100 100 0 0 1 250 120" stroke="#2a2a2a" stroke-width="20" fill="none" stroke-linecap="round" />
+          <path id="rpm-fill" d="M 50 120 A 100 100 0 0 1 250 120" stroke="url(#rpm-gradient)" stroke-width="20" fill="none" stroke-linecap="round" style="stroke-dasharray: 314; stroke-dashoffset: 314" />
+        </svg>
+
+        <!-- Speed dan Gear -->
+        <div id="speed-container">
+          <div id="gear-display">P</div>
+          <div id="speed-display">
+            <span id="speed-value">0</span>
+            <span id="speed-unit">KM/H</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Health Bar (Kanan) -->
+      <div class="status-bar-container right">
+        <div class="status-bar" id="health-bar">
+          <div class="status-bar-fill" id="health-fill"></div>
+        </div>
+        <span class="status-label">HEALTH</span>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
